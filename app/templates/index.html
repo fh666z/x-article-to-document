@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Article to DOCX</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1419;
+      --panel: #16202a;
+      --text: #e7e9ea;
+      --muted: #8b98a5;
+      --accent: #1d9bf0;
+      --accent-hover: #1a8cd8;
+      --danger: #f4212e;
+      --border: #2f3336;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1a2733 0%, var(--bg) 55%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(720px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1217;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input[type="url"]:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
+      border-color: var(--accent);
+    }
+
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.7; cursor: wait; }
+
+    .error {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--danger) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+      color: #ffb4b8;
+    }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    code {
+      background: #0b1217;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>X Article to DOCX</h1>
+    <p>Paste a public X Article URL and download a Word document with the title, cover image, formatting, and embedded images.</p>
+
+    <form id="convert-form" method="post" action="/convert">
+      <label for="url">X Article URL</label>
+      <input
+        id="url"
+        name="url"
+        type="url"
+        required
+        placeholder="https://x.com/username/article/1234567890"
+        value="{{ url }}"
+      >
+      <button id="submit-btn" type="submit">Download DOCX</button>
+    </form>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="hint">
+      Supported URLs: <code>/article/</code> and <code>/status/</code> links from <code>x.com</code> or <code>twitter.com</code>.
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("convert-form");
+    const button = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", () => {
+      button.disabled = true;
+      button.textContent = "Converting...";
+      setTimeout(() => {
+        button.disabled = false;
+        button.textContent = "Download DOCX";
+      }, 15000);
+    });
+  </script>
+</body>
+</html>
